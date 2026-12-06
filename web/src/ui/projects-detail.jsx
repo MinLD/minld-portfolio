@@ -10,46 +10,22 @@ import { localizedPath } from '@/lib/locale-routing'
 import { usePreferences } from '@/lib/preferences'
 import { Media } from './public-primitives'
 
-const demoVideos = new Set(['dprental', 'lutest', 'cinefluent', 'hope-vn'])
+const coverPosters = new Set(['dprental', 'hope-vn', 'shoeshop'])
+const demoVideos = new Set([...coverPosters, 'lutest', 'cinefluent'])
 
 function ProjectVideo({ slug, locale }) {
   const vi = locale === 'vi'
   const path = `/demos/${slug}`
-  const poster = slug === 'hope-vn' || slug === 'dprental' ? `/mock/${slug}.webp` : `${path}.webp`
+  const poster = coverPosters.has(slug) ? `/mock/${slug}.webp` : `${path}.webp`
   const title = vi ? 'Video demo' : 'Demo video'
-  const hasIllustrationCaptions = slug === 'cinefluent'
-  const description = vi
-    ? 'Clip minh họa từ ảnh giao diện của dự án, có phụ đề tiếng Việt và tiếng Anh.'
-    : 'A short walkthrough made from project screenshots, with Vietnamese and English captions.'
 
   return <section aria-labelledby="project-demo" className="mt-8 border-t border-[var(--border)] pt-7">
     <h2 id="project-demo" className="mb-4 text-2xl font-semibold">{title}</h2>
     <video className="aspect-video w-full rounded-xl border border-[var(--border)] bg-black" aria-label={title}
-      aria-describedby={hasIllustrationCaptions ? 'project-demo-description' : undefined}
       poster={poster} preload="none" controls playsInline>
       <source src={`${path}.mp4`} type="video/mp4" />
-      {hasIllustrationCaptions && <track label="Tiếng Việt" kind="captions" srcLang="vi" src={`${path}.vi.vtt`} default={vi} />}
-      {hasIllustrationCaptions && <track label="English" kind="captions" srcLang="en" src={`${path}.en.vtt`} default={!vi} />}
       <a href={`${path}.mp4`}>{title}</a>
     </video>
-    {hasIllustrationCaptions && <p id="project-demo-description" className="mt-3 text-sm leading-6 text-[var(--muted)]">{description}</p>}
-  </section>
-}
-
-function ProjectScreenshots({ screenshots, locale }) {
-  const vi = locale === 'vi'
-  return <section aria-labelledby="project-screenshots" className="mt-8 border-t border-[var(--border)] pt-7">
-    <h2 id="project-screenshots" className="mb-4 text-2xl font-semibold">{vi ? 'Ảnh giao diện' : 'Screenshots'}</h2>
-    <div className="grid gap-4 sm:grid-cols-2">
-      {screenshots.map(({ src, width, height, title }, index) => <figure key={src}
-        className={`panel min-w-0 overflow-hidden ${index === 0 && screenshots.length > 2 ? 'sm:col-span-2' : ''}`}>
-        <a href={src} target="_blank" rel="noreferrer" className="block focus-visible:outline-offset-[-3px]"
-          aria-label={vi ? `Mở ảnh ${title[locale]}` : `Open ${title[locale]} screenshot`}>
-          <Media src={src} alt="" width={width} height={height} sizes="(max-width: 640px) 94vw, 920px" className="block h-auto w-full" />
-        </a>
-        <figcaption className="px-4 py-3 text-sm text-[var(--soft)]">{title[locale]}</figcaption>
-      </figure>)}
-    </div>
   </section>
 }
 
@@ -110,7 +86,6 @@ export function ProjectDetail({ slug }) {
               <h2 id="project-overview" className="mb-4 text-2xl font-semibold">{vi ? 'Tổng quan' : 'Overview'}</h2>
               <p className="leading-8 whitespace-pre-wrap wrap-anywhere text-[var(--soft)]">{copy.content || copy.summary}</p>
             </section>
-            {profile.screenshots?.length > 0 && <ProjectScreenshots screenshots={profile.screenshots} locale={locale} />}
             {demoVideos.has(project.slug) && <ProjectVideo slug={project.slug} locale={locale} />}
           </div>
         </div>

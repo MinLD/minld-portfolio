@@ -113,10 +113,6 @@ Built the storefront with Blade, Tailwind CSS, and Alpine.js. Integrated Meilise
 
 Built an admin dashboard for managing products, variants, inventory, and orders. Order snapshots preserve the purchased item details when the catalog changes.`,
     thumbnailUrl: '/mock/shoeshop.webp',
-    screenshots: [
-      { src: '/mock/shoeshop.webp', width: 1200, height: 709, title: { vi: 'Chi tiết sản phẩm', en: 'Product details' } },
-      { src: '/media/shoeshop-catalog.webp', width: 1200, height: 631, title: { vi: 'Danh mục và bộ lọc', en: 'Catalog and filters' } },
-    ],
     demoUrl: null,
     githubUrl: 'https://github.com/MinLD/Shoes_Laravel_V12',
     sourceUrl: 'https://github.com/MinLD/Shoes_Laravel_V12',

@@ -163,7 +163,6 @@ export function projectProfile(project, technologies = []) {
     period: project.period ?? seed?.period,
     role: hasLegacyRole ? seed.role : role,
     demoUrl: project.period ? demoUrl : demoUrl ?? seed?.demoUrl,
-    screenshots: seed?.screenshots,
     technologies: selectedTechs.map(technology => taxonomy.get(technology.id) ?? technology),
   }
 }
