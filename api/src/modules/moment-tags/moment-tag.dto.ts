@@ -1,8 +1,0 @@
-export type MomentTagDto = {
-  id: string
-  name: string
-  slug: string
-  count: number
-  createdAt: string
-  updatedAt: string
-}

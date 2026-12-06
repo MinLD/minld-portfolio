@@ -1,4 +1,1 @@
-# public
-
-Chứa file tĩnh copy thẳng ra build output: favicon, manifest, robots.txt.
-Vite mặc định dùng thư mục `public` ở root dự án; folder này chỉ là placeholder theo cấu trúc ảnh.
+Next.js phục vụ các tệp trong thư mục này từ đường dẫn gốc của site. Thư mục `media` chứa tài nguyên portfolio, còn `mock` chứa ảnh cho dữ liệu mẫu và bản thu nhỏ.

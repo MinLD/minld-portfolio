@@ -1,23 +1,11 @@
 export const mainNavigation = [
-  { labelKey: 'nav.home', to: '/' },
-  { labelKey: 'nav.about', to: '/about' },
-  { labelKey: 'nav.resume', to: '/resume' },
-  { labelKey: 'nav.projects', to: '/projects' },
-  {
-    labelKey: 'nav.gallery',
-    to: '/photo',
-  },
-  { labelKey: 'nav.contact', to: '/contact' },
+  { labelKey: 'nav.home', section: 'home' },
+  { labelKey: 'nav.about', section: 'about' },
+  { labelKey: 'nav.resume', section: 'resume' },
+  { labelKey: 'nav.projects', section: 'projects' },
+  { labelKey: 'nav.gallery', section: 'gallery' },
 ]
 
-export const footerNavigation = [
-  { labelKey: 'nav.home', to: '/' },
-  { labelKey: 'nav.aboutMe', to: '/about' },
-  { labelKey: 'nav.resume', to: '/resume' },
-  { labelKey: 'nav.projects', to: '/projects' },
-  {
-    labelKey: 'nav.gallery',
-    to: '/photo',
-  },
-  { labelKey: 'nav.contact', to: '/contact' },
-]
+export const footerNavigation = mainNavigation.map(item =>
+  item.section === 'about' ? { ...item, labelKey: 'nav.aboutMe' } : item,
+)

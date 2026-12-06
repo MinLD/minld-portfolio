@@ -4,6 +4,8 @@ node_modules/
 # build outputs
 dist/
 dist-ssr/
+.next/
+out/
 
 # environment files
 .env
@@ -28,6 +30,7 @@ coverage/
 *.swp
 *.swo
 
-# generated/local API docs
-api/FRONTEND_*.md
-api/openapi/*.json
+# artifacts from the previous backend
+/api/dist/
+/api/FRONTEND_*.md
+/api/openapi/*.json

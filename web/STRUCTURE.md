@@ -1,24 +1,7 @@
-# Cấu trúc thư mục Vue 3
+# Cấu trúc giao diện
 
-```txt
-web/
-├─ src/                         # Source code chính
-│  ├─ api/                       # Request API, HTTP client, endpoint BE
-│  ├─ assets/                    # Ảnh, icon, font, style asset
-│  ├─ components/                # Component tái sử dụng
-│  │  ├─ auth/                   # Component riêng cho login/register
-│  │  ├─ layout/                 # Header, footer, sidebar
-│  │  ├─ shared/                 # Component dùng chung hiện có
-│  │  └─ ui/                     # UI nhỏ: button, modal, input
-│  ├─ composables/               # Custom hooks Vue Composition API
-│  ├─ directives/                # Custom directives: v-focus, v-click-outside
-│  ├─ layouts/                   # Layout page: Default, Admin, Auth
-│  ├─ router/                    # Vue Router config, routes, guards
-│  ├─ services/                  # Business logic gọi API
-│  ├─ store/                     # Store theo ảnh mẫu
-│  ├─ stores/                    # Pinia store app đang dùng
-│  ├─ styles/                    # CSS/SCSS tách riêng
-│  └─ views/                     # Page chính
-├─ public/                       # File tĩnh root của Vite
-└─ tests/                        # Unit/e2e tests
-```
+- `src/app/(portfolio)` chứa các route công khai của Next.js App Router và layout portfolio.
+- `src/app/admin` chứa dashboard và các route quản lý nội dung demo.
+- `src/ui` chứa giao diện và tương tác dùng chung giữa các route.
+- `src/mock/data.js` chứa dữ liệu mẫu ban đầu. `src/lib` quản lý phiên demo, tùy chọn và nội dung đã chỉnh sửa trong trình duyệt.
+- `public` chứa ảnh, CV và các tài nguyên tĩnh. `npm run build` xuất toàn bộ site vào `out/`.

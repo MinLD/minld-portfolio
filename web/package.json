@@ -1,49 +1,29 @@
 {
-  "name": "vue-project",
-  "version": "0.0.0",
+  "name": "minld-portfolio",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "run-s \"lint:*\"",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out",
+    "preview": "serve out",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@ant-design/icons-vue": "^7.0.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/vue-query": "^5.101.4",
-    "@tsparticles/vue3": "^4.3.2",
-    "ant-design-vue": "^4.2.6",
-    "axios": "^1.19.0",
-    "lucide-vue-next": "latest",
-    "pinia": "^4.0.2",
-    "tailwindcss": "^4.3.3",
-    "tsparticles": "^4.3.2",
-    "vue": "^3.5.40",
-    "vue-router": "^5.2.0",
-    "vue3-toastify": "^0.2.9",
-    "zod": "^4.4.3"
+    "lucide-react": "^0.577.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "serve": "^14.2.4"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-vue": "^6.0.8",
-    "eslint": "^10.7.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-oxlint": "~1.73.0",
-    "eslint-plugin-vue": "~10.9.2",
-    "globals": "^17.7.0",
-    "npm-run-all2": "^9.0.2",
-    "oxlint": "~1.73.0",
-    "prettier": "3.9.5",
-    "vite": "^8.1.5",
-    "vite-plugin-vue-devtools": "^8.1.5",
-    "vue-eslint-parser": "^10.4.1"
+    "@tailwindcss/postcss": "^4.3.3",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.0",
+    "tailwindcss": "^4.3.3"
   },
   "engines": {
-    "node": "^22.18.0 || >=24.12.0"
+    "node": ">=22.18.0"
   }
 }
